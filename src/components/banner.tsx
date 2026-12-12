@@ -64,11 +64,16 @@ const TOKENS = {
         body: "text-zinc-500",
         btnPrimary: "bg-fun-blue-500 hover:bg-fun-blue-400 text-white shadow-md shadow-fun-blue-200/60",
         btnSecondary: "border border-fun-blue-300 text-fun-blue-700 hover:bg-fun-blue-50",
+        pastRule: "bg-fun-blue-200",
         pastWrap: "bg-white border-fun-blue-100 shadow-sm",
         pastLabel: "text-fun-blue-500",
         pastTitle: "text-fun-blue-950",
         pastBody: "text-zinc-500",
-        pastLinkTitle: "text-fun-blue-900",
+        pastMeta: "text-fun-blue-600",
+        pastCardLight: "bg-fun-blue-50 border-fun-blue-100 hover:border-fun-blue-300 hover:bg-white",
+        pastCardLightTitle: "text-fun-blue-950",
+        pastCardLightBody: "text-zinc-500",
+        pastCardLightIcon: "bg-white text-fun-blue-600 border-fun-blue-100",
         card: "bg-fun-blue-950 shadow-2xl shadow-fun-blue-900/20",
         cardLabel: "text-fun-blue-400",
         cardDivider: "from-transparent via-fun-blue-400 to-transparent",
@@ -89,11 +94,16 @@ const TOKENS = {
         body: "text-fun-blue-300/80",
         btnPrimary: "bg-fun-blue-100 hover:bg-white text-fun-blue-900 shadow-md shadow-fun-blue-950/40",
         btnSecondary: "border border-white/20 text-white hover:bg-white/10",
+        pastRule: "bg-white/15",
         pastWrap: "bg-white/5 border-white/10",
         pastLabel: "text-fun-blue-300",
         pastTitle: "text-white",
         pastBody: "text-fun-blue-200/70",
-        pastLinkTitle: "text-fun-blue-100",
+        pastMeta: "text-fun-blue-200",
+        pastCardLight: "bg-white/5 border-white/15 hover:bg-white/10",
+        pastCardLightTitle: "text-white",
+        pastCardLightBody: "text-fun-blue-200/70",
+        pastCardLightIcon: "bg-white/10 text-fun-blue-200 border-white/15",
         card: "bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl shadow-black/30",
         cardLabel: "text-white/50",
         cardDivider: "from-transparent via-white/30 to-transparent",
@@ -249,59 +259,6 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                             </Link>
                         </motion.div>
 
-                        {/* NZUSICON 2026 — the conference that has just taken place */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.5, delay: 0.38 }}
-                            className={`mt-8 rounded-2xl border p-5 md:p-6 text-left ${t.pastWrap}`}
-                        >
-                            <div className="flex items-center gap-2 mb-2">
-                                <History size={14} className={t.pastLabel} />
-                                <span className={`text-[11px] font-semibold tracking-widest uppercase ${t.pastLabel}`}>
-                                    Previous edition
-                                </span>
-                            </div>
-                            <h3 className={`text-lg font-semibold mb-1 ${t.pastTitle}`}>
-                                NZUSICON 2026 · Amritsar, 27–29 November 2026
-                            </h3>
-                            <p className={`text-sm leading-relaxed mb-4 ${t.pastBody}`}>
-                                The 36th annual conference, on the theme &ldquo;Next-Generation Urology: Integrating
-                                Technology, Advancing Science, and Enhancing Surgical Excellence&rdquo;, brought three days
-                                of scientific sessions, debates, video masterclasses and hands-on workshops.
-                            </p>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div className="flex flex-col gap-2">
-                                    <Link
-                                        href="/nzusicon-2026"
-                                        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-200 ${t.btnSecondary}`}
-                                    >
-                                        NZUSICON 2026 <ArrowRight size={14} />
-                                    </Link>
-                                    <p className={`text-xs leading-relaxed ${t.pastBody}`}>
-                                        <span className={`font-semibold ${t.pastLinkTitle}`}>Event page:</span> dates, venue,
-                                        theme and highlights of the Amritsar conference.
-                                    </p>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    <Link
-                                        href={SP_BASE}
-                                        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm text-center transition-colors duration-200 ${isHero
-                                            ? "bg-fun-blue-950 border border-white/20 text-white hover:bg-fun-blue-900"
-                                            : "bg-fun-blue-950 border border-fun-blue-950 text-white hover:bg-fun-blue-900"
-                                            }`}
-                                    >
-                                        <BookOpen size={15} className="shrink-0" />
-                                        {SP_TITLE}
-                                    </Link>
-                                    <p className={`text-xs leading-relaxed ${t.pastBody}`}>
-                                        <span className={`font-semibold ${t.pastLinkTitle}`}>Programme &amp; abstracts:</span> the
-                                        full three-day scientific programme, the selected abstracts and all abstract submissions.
-                                    </p>
-                                </div>
-                            </div>
-                        </motion.div>
                     </div>
 
                     {/* Right col — countdown card */}
@@ -336,6 +293,75 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                         </div>
                     </motion.div>
                 </div>
+                {/* ── NZUSICON 2026: previous edition, a separate full-width subsection ── */}
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.5, delay: 0.45 }}
+                    className="w-full"
+                >
+                    <div className="flex items-center gap-4 mb-6">
+                        <span className={`flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase shrink-0 ${t.pastLabel}`}>
+                            <History size={14} /> Previous edition
+                        </span>
+                        <div className={`h-px flex-1 ${t.pastRule}`} />
+                    </div>
+
+                    <div className={`rounded-3xl border p-6 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-center ${t.pastWrap}`}>
+                        {/* Text */}
+                        <div className="text-center lg:text-left">
+                            <h3 className={`text-3xl md:text-4xl leading-tight mb-3 ${t.pastTitle}`}>
+                                NZUSICON 2026
+                            </h3>
+                            <div className={`flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-2 sm:gap-4 mb-4 text-sm font-medium ${t.pastMeta}`}>
+                                <span className="flex items-center gap-2"><Calendar size={14} /> November 27–29, 2026</span>
+                                <span className="flex items-center gap-2"><MapPin size={14} /> Amritsar, Punjab</span>
+                            </div>
+                            <p className={`text-sm md:text-base leading-relaxed ${t.pastBody}`}>
+                                The 36th annual conference, on the theme &ldquo;Next-Generation Urology: Integrating
+                                Technology, Advancing Science, and Enhancing Surgical Excellence&rdquo;, brought three days
+                                of scientific sessions, debates, video masterclasses and hands-on workshops.
+                            </p>
+                        </div>
+
+                        {/* Two equal link cards */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <Link
+                                href="/nzusicon-2026"
+                                className={`group flex flex-col h-full rounded-2xl border p-5 text-left transition-colors duration-200 ${t.pastCardLight}`}
+                            >
+                                <span className={`w-10 h-10 rounded-xl border flex items-center justify-center mb-4 ${t.pastCardLightIcon}`}>
+                                    <Calendar size={18} />
+                                </span>
+                                <span className={`font-semibold mb-1.5 ${t.pastCardLightTitle}`}>NZUSICON 2026</span>
+                                <span className={`text-sm leading-relaxed flex-1 ${t.pastCardLightBody}`}>
+                                    Event page with the dates, venue, theme and highlights of the Amritsar conference.
+                                </span>
+                                <span className={`mt-4 inline-flex items-center gap-1.5 text-sm font-semibold ${t.accent}`}>
+                                    View event <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                                </span>
+                            </Link>
+                            <Link
+                                href={SP_BASE}
+                                className={`group flex flex-col h-full rounded-2xl border p-5 text-left transition-colors duration-200 ${isHero
+                                    ? "bg-fun-blue-950 border-white/15 hover:bg-fun-blue-900"
+                                    : "bg-fun-blue-950 border-fun-blue-950 hover:bg-fun-blue-900"
+                                    }`}
+                            >
+                                <span className="w-10 h-10 rounded-xl border border-white/15 bg-white/10 text-fun-blue-200 flex items-center justify-center mb-4">
+                                    <BookOpen size={18} />
+                                </span>
+                                <span className="font-semibold text-white mb-1.5">{SP_TITLE}</span>
+                                <span className="text-sm leading-relaxed text-fun-blue-200/75 flex-1">
+                                    The full three-day scientific programme, the selected abstracts and all abstract submissions.
+                                </span>
+                                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-fun-blue-200">
+                                    Open programme <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                                </span>
+                            </Link>
+                        </div>
+                    </div>
+                </motion.div>
             </Wrapper>
         </Section>
     )
