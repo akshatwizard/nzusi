@@ -4,7 +4,7 @@ import { Section, Wrapper } from "@/components/ui/sections"
 import { motion, useInView, AnimatePresence } from "motion/react"
 import { useRef, useState } from "react"
 import { Calendar, MapPin, ArrowUpRight, Users, Tag, ChevronRight } from "lucide-react"
-import { ALL_EVENTS } from "@/constant/events"
+import { ALL_EVENTS, type EventItem } from "@/constant/events"
 import Link from "next/link"
 
 const FILTERS = ["All", "NZUSI", "USI"]
@@ -30,7 +30,7 @@ const tagStyle: Record<string, { dot: string; pill: string; text: string }> = {
 }
 
 /** Big featured card for NZUSICON */
-function FeaturedCard({ event }: { event: typeof ALL_EVENTS[number] }) {
+function FeaturedCard({ event }: { event: EventItem }) {
     const ref = useRef(null)
     const isInView = useInView(ref, { once: true, margin: "-60px" })
 
@@ -86,24 +86,30 @@ function FeaturedCard({ event }: { event: typeof ALL_EVENTS[number] }) {
                             <MapPin size={13} className="text-fun-blue-500" />
                             {event.location}
                         </div>
-                        <div className="w-px h-4 bg-fun-blue-800 self-center hidden sm:block" />
-                        <div className="flex items-center gap-2 text-fun-blue-200 text-sm">
-                            <Users size={13} className="text-fun-blue-500" />
-                            {event.attendees} expected
-                        </div>
+                        {event.attendees && (
+                            <>
+                                <div className="w-px h-4 bg-fun-blue-800 self-center hidden sm:block" />
+                                <div className="flex items-center gap-2 text-fun-blue-200 text-sm">
+                                    <Users size={13} className="text-fun-blue-500" />
+                                    {event.attendees} expected
+                                </div>
+                            </>
+                        )}
                     </div>
 
-                    <div className="flex gap-3">
+                    <div className="flex flex-wrap gap-3">
+                        {event.registerLink && (
+                            <Link
+                                href={event.registerLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold text-sm transition-colors"
+                            >
+                                Register Now <ArrowUpRight size={14} />
+                            </Link>
+                        )}
                         <Link
-                            href={event.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-white rounded-xl font-bold text-sm transition-colors"
-                        >
-                            Register Now <ArrowUpRight size={14} />
-                        </Link>
-                        <Link
-                            href="/events"
+                            href={event.detailsLink ?? "/events"}
                             className="inline-flex items-center gap-2 px-5 py-2.5 border border-fun-blue-700 text-fun-blue-300 hover:bg-fun-blue-800 rounded-xl font-semibold text-sm transition-colors"
                         >
                             Learn More
@@ -115,7 +121,7 @@ function FeaturedCard({ event }: { event: typeof ALL_EVENTS[number] }) {
                 <div className="hidden lg:flex flex-col items-center justify-center w-36 h-36 rounded-2xl bg-white/5 border border-white/10 shrink-0">
                     <span className="text-fun-blue-400 text-xs font-bold tracking-widest uppercase mb-1">{event.month}</span>
                     <span className="text-6xl font-bold text-white leading-none tabular-nums">{event.day}</span>
-                    <span className="text-fun-blue-500 text-xs mt-1">2026</span>
+                    <span className="text-fun-blue-500 text-xs mt-1">{event.year}</span>
                 </div>
             </div>
         </motion.div>
@@ -124,7 +130,7 @@ function FeaturedCard({ event }: { event: typeof ALL_EVENTS[number] }) {
 
 /** Regular event row (list view) */
 function EventRow({ event, idx, isInView }: {
-    event: typeof ALL_EVENTS[number]
+    event: EventItem
     idx: number
     isInView: boolean
 }) {
@@ -199,10 +205,12 @@ function EventRow({ event, idx, isInView }: {
                                 <MapPin size={11} className="text-fun-blue-300 shrink-0" />
                                 <span>{event.location}</span>
                             </div>
-                            <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                                <Users size={11} className="text-fun-blue-300 shrink-0" />
-                                <span>{event.attendees} expected</span>
-                            </div>
+                            {event.attendees && (
+                                <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+                                    <Users size={11} className="text-fun-blue-300 shrink-0" />
+                                    <span>{event.attendees} expected</span>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -238,16 +246,17 @@ function EventRow({ event, idx, isInView }: {
     )
 }
 
-export default function EventsSection() {
+export default function EventsSection({ events = ALL_EVENTS, year = 2026 }: { events?: EventItem[]; year?: number }) {
     const ref = useRef(null)
     const isInView = useInView(ref, { once: true, margin: "-80px" })
 
     const [typeFilter, setTypeFilter] = useState("All")
     const [catFilter, setCatFilter] = useState("All Categories")
 
-    const featured = ALL_EVENTS.find(e => e.tag === "Flagship")!
+    const featured = events.find(e => e.tag === "Flagship")!
+    const hasOtherEvents = events.some(e => e.tag !== "Flagship")
 
-    const rest = ALL_EVENTS.filter(e => {
+    const rest = events.filter(e => {
         if (e.tag === "Flagship") return false
         if (typeFilter !== "All" && e.type !== typeFilter) return false
         if (catFilter !== "All Categories" && e.category !== catFilter) return false
@@ -255,9 +264,9 @@ export default function EventsSection() {
     })
 
     /* Stats */
-    const nzusiCount = ALL_EVENTS.filter(e => e.type === "NZUSI").length
-    const usiCount = ALL_EVENTS.filter(e => e.type === "USI").length
-    const upcomingCount = ALL_EVENTS.filter(e => e.tag === "Upcoming" || e.tag === "Flagship").length
+    const nzusiCount = events.filter(e => e.type === "NZUSI").length
+    const usiCount = events.filter(e => e.type === "USI").length
+    const upcomingCount = events.filter(e => e.tag === "Upcoming" || e.tag === "Flagship").length
 
     return (
         <Section className="bg-fun-blue-50">
@@ -274,7 +283,7 @@ export default function EventsSection() {
                             <div className="flex items-center gap-3 mb-3">
                                 <div className="w-6 h-px bg-fun-blue-400" />
                                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-fun-blue-500">
-                                    Full Calendar · 2026
+                                    Full Calendar · {year}
                                 </span>
                             </div>
                             <h2 className="text-3xl md:text-4xl lg:text-5xl text-fun-blue-950 leading-tight">
@@ -291,7 +300,7 @@ export default function EventsSection() {
                             className="flex flex-wrap gap-2"
                         >
                             {[
-                                { label: "Total Events", val: ALL_EVENTS.length },
+                                { label: "Total Events", val: events.length },
                                 { label: "Upcoming", val: upcomingCount },
                                 { label: "NZUSI", val: nzusiCount },
                                 { label: "USI", val: usiCount },
@@ -311,7 +320,7 @@ export default function EventsSection() {
                         transition={{ duration: 0.5, delay: 0.15 }}
                         className="flex items-center gap-0 overflow-x-auto pb-1 scrollbar-none"
                     >
-                        {ALL_EVENTS.map((e, i) => {
+                        {events.map((e, i) => {
                             const ts = tagStyle[e.tag]
                             return (
                                 <div key={e.id} className="flex items-center gap-0 min-w-0 shrink-0">
@@ -326,7 +335,7 @@ export default function EventsSection() {
                                         </span>
                                     </div>
                                     {/* Connector */}
-                                    {i < ALL_EVENTS.length - 1 && (
+                                    {i < events.length - 1 && (
                                         <div className="h-px w-10 md:w-16 lg:w-24 bg-fun-blue-100 mx-1 -mt-3" />
                                     )}
                                 </div>
@@ -337,6 +346,13 @@ export default function EventsSection() {
                     {/* ── Featured NZUSICON card ── */}
                     <FeaturedCard event={featured} />
 
+                    {!hasOtherEvents && (
+                        <p className="text-center text-sm text-fun-blue-400 -mt-4">
+                            More {year} events will be announced here soon.
+                        </p>
+                    )}
+
+                    {hasOtherEvents && (<>
                     {/* ── Filters ── */}
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
@@ -414,6 +430,8 @@ export default function EventsSection() {
                             </div>
                         </AnimatePresence>
                     </div>
+
+                    </>)}
 
                     {/* ── Info strip ── */}
                     <motion.div

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "motion/react"
-import { ArrowRight, MapPin, Calendar, BookOpen } from "lucide-react"
+import { ArrowRight, MapPin, Calendar, BookOpen, History } from "lucide-react"
 import { Section, Wrapper } from "@/components/ui/sections"
 import Image from "next/image"
 import Link from "next/link"
@@ -30,16 +30,16 @@ function useCountdown(targetDate: Date) {
     return timeLeft
 }
 
-const NZUSICON_DATE = new Date("2026-11-27T09:00:00+05:30")
+const NZUSICON_DATE = new Date("2027-10-22T09:00:00+05:30")
 
 function TimeUnit({ value, label, dark }: { value: number; label: string; dark: boolean }) {
     return (
         <div className="flex flex-col items-center">
-            <div className={`rounded-xl px-5 py-3 min-w-18 text-center border ${dark
+            <div className={`rounded-xl px-2.5 sm:px-5 py-3 min-w-14 sm:min-w-18 text-center border ${dark
                 ? "bg-white/10 border-white/20 backdrop-blur-sm"
                 : "bg-fun-blue-900 border-fun-blue-700"
                 }`}>
-                <span className="text-3xl font-bold text-white tabular-nums leading-none">
+                <span className="text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">
                     {String(value).padStart(2, "0")}
                 </span>
             </div>
@@ -64,6 +64,11 @@ const TOKENS = {
         body: "text-zinc-500",
         btnPrimary: "bg-fun-blue-500 hover:bg-fun-blue-400 text-white shadow-md shadow-fun-blue-200/60",
         btnSecondary: "border border-fun-blue-300 text-fun-blue-700 hover:bg-fun-blue-50",
+        pastWrap: "bg-white border-fun-blue-100 shadow-sm",
+        pastLabel: "text-fun-blue-500",
+        pastTitle: "text-fun-blue-950",
+        pastBody: "text-zinc-500",
+        pastLinkTitle: "text-fun-blue-900",
         card: "bg-fun-blue-950 shadow-2xl shadow-fun-blue-900/20",
         cardLabel: "text-fun-blue-400",
         cardDivider: "from-transparent via-fun-blue-400 to-transparent",
@@ -84,6 +89,11 @@ const TOKENS = {
         body: "text-fun-blue-300/80",
         btnPrimary: "bg-fun-blue-100 hover:bg-white text-fun-blue-900 shadow-md shadow-fun-blue-950/40",
         btnSecondary: "border border-white/20 text-white hover:bg-white/10",
+        pastWrap: "bg-white/5 border-white/10",
+        pastLabel: "text-fun-blue-300",
+        pastTitle: "text-white",
+        pastBody: "text-fun-blue-200/70",
+        pastLinkTitle: "text-fun-blue-100",
         card: "bg-white/5 border border-white/10 backdrop-blur-md shadow-2xl shadow-black/30",
         cardLabel: "text-white/50",
         cardDivider: "from-transparent via-white/30 to-transparent",
@@ -170,7 +180,7 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                         >
                             <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${t.badgeDot}`} />
                             <span className={`text-xs font-semibold tracking-widest uppercase ${t.badgeText}`}>
-                                Flagship Event · NZUSI 2026
+                                Flagship Event · NZUSI 2027
                             </span>
                         </motion.div>
 
@@ -182,7 +192,7 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                             className={`text-4xl md:text-5xl lg:text-6xl leading-tight mb-4 ${t.h2}`}
                         >
                             NZUSICON{" "}
-                            <em className={`not-italic ${t.accent}`}>2026</em>
+                            <em className={`not-italic ${t.accent}`}>2027</em>
                         </motion.h2>
 
                         {/* Date + Location */}
@@ -194,12 +204,12 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                         >
                             <div className={`flex items-center gap-2 text-sm font-medium ${t.metaText}`}>
                                 <Calendar size={14} className={t.metaIcon} />
-                                November 27–29, 2026
+                                October 22–24, 2027
                             </div>
                             <div className={`hidden sm:block w-px h-4 ${t.metaDivider}`} />
                             <div className={`flex items-center gap-2 text-sm font-medium ${t.metaText}`}>
                                 <MapPin size={14} className={t.metaIcon} />
-                                Amritsar, Punjab
+                                Hyatt Regency, Dehradun, Uttarakhand
                             </div>
                         </motion.div>
 
@@ -210,8 +220,9 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                             transition={{ duration: 0.5, delay: 0.25 }}
                             className={`text-sm leading-relaxed mb-8 max-w-sm mx-auto lg:mx-0 ${t.body}`}
                         >
-                            Annual congress of North Zone urologists — keynotes, live surgeries,
-                            workshops, and the prestigious NZUSI awards ceremony.
+                            The 37th Annual Conference of the North Zone Chapter of the Urological Society
+                            of India, in Devbhoomi — plenary and scientific sessions with lectures, debates
+                            and free papers, hands-on skill training, and Garhwali and Kumaoni cultural evenings.
                         </motion.p>
 
                         {/* Buttons */}
@@ -221,40 +232,67 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                             transition={{ duration: 0.5, delay: 0.3 }}
                             className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start"
                         >
+                            {/* Register Now hidden until NZUSI opens registration on nzusi.org */}
                             <Link
-                                href="/files/NZ-USICON-REGISTRATION-FORM.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href="/nzusicon-2027"
                                 className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-colors duration-200 ${t.btnPrimary}`}
                             >
-                                Register Now <ArrowRight size={14} />
-                            </Link>
-                            <Link
-                                href="/events"
-                                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-colors duration-200 ${t.btnSecondary}`}
-                            >
-                                View All Events
+                                About NZUSICON 2027 <ArrowRight size={14} />
                             </Link>
                         </motion.div>
 
-                        {/* Scientific programme & abstracts */}
+                        {/* NZUSICON 2026 — the conference that has just taken place */}
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}
                             animate={isInView ? { opacity: 1, y: 0 } : {}}
                             transition={{ duration: 0.5, delay: 0.38 }}
-                            className="mt-3 flex justify-center lg:justify-start"
+                            className={`mt-8 rounded-2xl border p-5 md:p-6 text-left ${t.pastWrap}`}
                         >
-                            <Link
-                                href={SP_BASE}
-                                className={`group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 px-6 py-3 rounded-lg font-semibold text-sm transition-colors duration-200 ${isHero
-                                    ? "bg-fun-blue-950 border border-white/20 text-white hover:bg-fun-blue-900"
-                                    : "bg-fun-blue-950 border border-fun-blue-950 text-white hover:bg-fun-blue-900"
-                                    }`}
-                            >
-                                <BookOpen size={15} />
-                                {SP_TITLE}
-                                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                            </Link>
+                            <div className="flex items-center gap-2 mb-2">
+                                <History size={14} className={t.pastLabel} />
+                                <span className={`text-[11px] font-semibold tracking-widest uppercase ${t.pastLabel}`}>
+                                    Previous edition
+                                </span>
+                            </div>
+                            <h3 className={`text-lg font-semibold mb-1 ${t.pastTitle}`}>
+                                NZUSICON 2026 · Amritsar, 27–29 November 2026
+                            </h3>
+                            <p className={`text-sm leading-relaxed mb-4 ${t.pastBody}`}>
+                                The 36th annual conference, on the theme &ldquo;Next-Generation Urology: Integrating
+                                Technology, Advancing Science, and Enhancing Surgical Excellence&rdquo;, brought three days
+                                of scientific sessions, debates, video masterclasses and hands-on workshops.
+                            </p>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="flex flex-col gap-2">
+                                    <Link
+                                        href="/nzusicon-2026"
+                                        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors duration-200 ${t.btnSecondary}`}
+                                    >
+                                        NZUSICON 2026 <ArrowRight size={14} />
+                                    </Link>
+                                    <p className={`text-xs leading-relaxed ${t.pastBody}`}>
+                                        <span className={`font-semibold ${t.pastLinkTitle}`}>Event page:</span> dates, venue,
+                                        theme and highlights of the Amritsar conference.
+                                    </p>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <Link
+                                        href={SP_BASE}
+                                        className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm text-center transition-colors duration-200 ${isHero
+                                            ? "bg-fun-blue-950 border border-white/20 text-white hover:bg-fun-blue-900"
+                                            : "bg-fun-blue-950 border border-fun-blue-950 text-white hover:bg-fun-blue-900"
+                                            }`}
+                                    >
+                                        <BookOpen size={15} className="shrink-0" />
+                                        {SP_TITLE}
+                                    </Link>
+                                    <p className={`text-xs leading-relaxed ${t.pastBody}`}>
+                                        <span className={`font-semibold ${t.pastLinkTitle}`}>Programme &amp; abstracts:</span> the
+                                        full three-day scientific programme, the selected abstracts and all abstract submissions.
+                                    </p>
+                                </div>
+                            </div>
                         </motion.div>
                     </div>
 
@@ -263,7 +301,7 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                         initial={{ opacity: 0, x: 32 }}
                         animate={isInView ? { opacity: 1, x: 0 } : {}}
                         transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className={`rounded-3xl p-8 md:p-10 flex flex-col items-center gap-6 w-full lg:w-auto shrink-0 ${t.card}`}
+                        className={`rounded-3xl px-5 py-8 sm:p-8 md:p-10 flex flex-col items-center gap-6 w-full lg:w-auto shrink-0 ${t.card}`}
                     >
                         <div className="text-center">
                             <p className={`text-xs font-semibold tracking-widest uppercase mb-2 ${t.cardLabel}`}>
@@ -272,20 +310,20 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                             <div className={`w-10 h-0.5 mx-auto bg-linear-to-r ${t.cardDivider}`} />
                         </div>
 
-                        <div className="flex items-start gap-3">
+                        <div className="flex items-start gap-1.5 sm:gap-3">
                             <TimeUnit value={time.days} label="Days" dark={isHero} />
-                            <span className={`text-3xl font-light mt-3 ${t.colon}`}>:</span>
+                            <span className={`text-2xl sm:text-3xl font-light mt-3 ${t.colon}`}>:</span>
                             <TimeUnit value={time.hours} label="Hours" dark={isHero} />
-                            <span className={`text-3xl font-light mt-3 ${t.colon}`}>:</span>
+                            <span className={`text-2xl sm:text-3xl font-light mt-3 ${t.colon}`}>:</span>
                             <TimeUnit value={time.minutes} label="Mins" dark={isHero} />
-                            <span className={`text-3xl font-light mt-3 ${t.colon}`}>:</span>
+                            <span className={`text-2xl sm:text-3xl font-light mt-3 ${t.colon}`}>:</span>
                             <TimeUnit value={time.seconds} label="Secs" dark={isHero} />
                         </div>
 
                         <div className={`border-t pt-5 w-full text-center ${t.cardBorder}`}>
                             <p className={`text-xs leading-relaxed ${t.cardFooter}`}>
-                                Historical city of Amritsar hosts<br />
-                                India's premier North Zone Urology Congress
+                                Devbhoomi Dehradun hosts the<br />
+                                37th North Zone Urology Congress
                             </p>
                         </div>
                     </motion.div>

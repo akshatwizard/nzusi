@@ -29,7 +29,16 @@ export const Menu: MenuType[] = [
   {
     name: "Events",
     path: "/events",
-    subMenu: null,
+    subMenu: [
+      {
+        name: "Events 2026",
+        path: "/events",
+      },
+      {
+        name: "Events 2027",
+        path: "/events/2027",
+      },
+    ],
   },
   // {
   //     name: "Membership",
@@ -56,6 +65,10 @@ export const Menu: MenuType[] = [
         name: "NZUSICON '27",
         path: "https://icsglobalevents.com/demo/NZUSICON-2027/",
         open_in_new_tab: true,
+      },
+      {
+        name: "Scientific Programs & Selected Abstracts",
+        path: "/scientific-programs-and-selected-abstracts",
       },
     ],
   },

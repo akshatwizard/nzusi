@@ -1,4 +1,29 @@
-export const ALL_EVENTS = [
+export type EventItem = {
+    id: number
+    index: string
+    title: string
+    subtitle: string
+    date: string
+    dateShort: string
+    month: string
+    day: string
+    year: number
+    location: string
+    type: string
+    category: string
+    tag: string
+    highlight: boolean
+    /** Shown as "<attendees> expected"; leave empty to hide */
+    attendees: string
+    description: string
+    link: string
+    /** Featured card: "Register Now" button (hidden when not set) */
+    registerLink?: string
+    /** Featured card: "Learn More" button */
+    detailsLink?: string
+}
+
+export const ALL_EVENTS: EventItem[] = [
     {
         id: 1,
         index: "01",
@@ -8,6 +33,7 @@ export const ALL_EVENTS = [
         dateShort: "11 Jan",
         month: "JAN",
         day: "11",
+        year: 2026,
         location: "Online / Zoom",
         type: "NZUSI",
         category: "Academic",
@@ -26,6 +52,7 @@ export const ALL_EVENTS = [
         dateShort: "24 Apr",
         month: "APR",
         day: "24",
+        year: 2026,
         location: "Karnal, Haryana",
         type: "NZUSI",
         category: "CME",
@@ -44,6 +71,7 @@ export const ALL_EVENTS = [
         dateShort: "12 Jun",
         month: "JUN",
         day: "12",
+        year: 2026,
         location: "Mumbai, Maharashtra",
         type: "USI",
         category: "Conference",
@@ -62,6 +90,7 @@ export const ALL_EVENTS = [
         dateShort: "22 Aug",
         month: "AUG",
         day: "22",
+        year: 2026,
         location: "New Delhi",
         type: "NZUSI",
         category: "Conclave",
@@ -80,6 +109,7 @@ export const ALL_EVENTS = [
         dateShort: "18 Sep",
         month: "SEP",
         day: "18",
+        year: 2026,
         location: "Chandigarh, Punjab",
         type: "USI",
         category: "Conference",
@@ -98,13 +128,38 @@ export const ALL_EVENTS = [
         dateShort: "27 Nov",
         month: "NOV",
         day: "27",
+        year: 2026,
         location: "Amritsar, Punjab",
         type: "NZUSI",
         category: "Conference",
         tag: "Flagship",
         highlight: true,
         attendees: "600+",
-        description: "The flagship annual congress of the North Zone chapter — three days of keynotes, live surgeries, industry exhibitions, workshops, and the prestigious NZUSI Awards ceremony.",
-        link: "/files/NZ-USICON-REGISTRATION-FORM.pdf",
+        description: "The 36th annual congress of the North Zone chapter, held in Amritsar on the theme \u201cNext-Generation Urology: Integrating Technology, Advancing Science, and Enhancing Surgical Excellence\u201d — three days of scientific sessions, debates, video masterclasses and hands-on workshops.",
+        link: "/nzusicon-2026",
+        detailsLink: "/nzusicon-2026",
+    },
+]
+
+export const EVENTS_2027: EventItem[] = [
+    {
+        id: 1,
+        index: "01",
+        title: "NZUSICON 2027",
+        subtitle: "37th Annual Conference — Dehradun",
+        date: "Oct 22–24, 2027",
+        dateShort: "22 Oct",
+        month: "OCT",
+        day: "22",
+        year: 2027,
+        location: "Hyatt Regency, Dehradun, Uttarakhand",
+        type: "NZUSI",
+        category: "Conference",
+        tag: "Flagship",
+        highlight: true,
+        attendees: "",
+        description: "The 37th Annual Conference of the North Zone Chapter of the Urological Society of India comes to Devbhoomi — plenary and scientific sessions with lectures, debates and free papers, hands-on skill training, and Garhwali and Kumaoni cultural evenings.",
+        link: "/nzusicon-2027",
+        detailsLink: "/nzusicon-2027",
     },
 ]
