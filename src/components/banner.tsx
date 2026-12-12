@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { motion, useInView } from "motion/react"
-import { ArrowRight, MapPin, Calendar, BookOpen, History } from "lucide-react"
+import { ArrowRight, MapPin, Calendar, BookOpen, History, ExternalLink } from "lucide-react"
 import { Section, Wrapper } from "@/components/ui/sections"
 import Image from "next/image"
 import Link from "next/link"
@@ -238,6 +238,14 @@ export default function NZUSICONBanner({ variant = "home", bgImage }: Props) {
                                 className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-bold text-sm transition-colors duration-200 ${t.btnPrimary}`}
                             >
                                 About NZUSICON 2027 <ArrowRight size={14} />
+                            </Link>
+                            <Link
+                                href="https://icsglobalevents.com/demo/NZUSICON-2027/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-colors duration-200 ${t.btnSecondary}`}
+                            >
+                                NZUSICON &apos;27 Website <ExternalLink size={14} />
                             </Link>
                         </motion.div>
 

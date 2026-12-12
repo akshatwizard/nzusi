@@ -67,7 +67,7 @@ export const Menu: MenuType[] = [
         open_in_new_tab: true,
       },
       {
-        name: "Scientific Programs & Selected Abstracts",
+        name: "Scientific Programs & Selected Abstracts '26",
         path: "/scientific-programs-and-selected-abstracts",
       },
     ],
